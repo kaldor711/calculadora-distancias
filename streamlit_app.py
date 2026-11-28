@@ -1,10 +1,24 @@
 import streamlit as st
 
-st.title("📍 Calculadora de Distancias")
+st.set_page_config(page_title="Calculadora de Distancias")
 
-origen = st.text_input("Origen")
-destino = st.text_input("Destino")
+st.title("📍 Calculadora de Distancias")
+st.write("Introduce una dirección de origen y una de destino.")
+
+origen = st.text_input(
+    "Dirección de origen",
+    placeholder="Ej: Av. Corrientes 1234, Buenos Aires"
+)
+
+destino = st.text_input(
+    "Dirección de destino",
+    placeholder="Ej: Aeropuerto Ezeiza"
+)
 
 if st.button("Calcular"):
-    st.write(f"Origen: {origen}")
-    st.write(f"Destino: {destino}")
+    if origen and destino:
+        st.success("Datos recibidos")
+        st.write("Origen:", origen)
+        st.write("Destino:", destino)
+    else:
+        st.warning("Debes completar ambos campos.")
